@@ -44,7 +44,7 @@ const Publications = () => {
       date: "May 2025",
       link: "https://drive.google.com/file/d/1gYpkaznqcvD78jLQ5Zqo0L7I_nYNODvK/view",
       image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
-      description: "This research paper explores advanced deep learning techniques for detecting deepfake content in digital media. The study implements convolutional neural networks and recurrent neural networks to analyze facial features and temporal patterns, achieving state-of-the-art accuracy in identifying manipulated media across various datasets.",
+      description: "This research paper explores advanced deep learning techniques to detect manipulated digital media, analyzing facial features and temporal patterns to achieve state-of-the-art accuracy.",
       category: "AI Research"
     },
     {
@@ -56,7 +56,7 @@ const Publications = () => {
       date: "December 2024",
       link: "https://dev.to/sunil_s/modern-era-of-javascript--56gn", 
       image: "https://images.unsplash.com/photo-1627398242454-45a1465c2479?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
-      description: "An in-depth exploration of JavaScript's evolution and the cutting-edge technologies shaping modern web development. Covering Deno, TypeScript, WebAssembly, Svelte, React Server Components, and TensorFlow.js with practical code examples and insights into the future of JavaScript ecosystem.",
+      description: "An in-depth exploration of JavaScript's evolution and modern ecosystem, examining tools like TypeScript, WebAssembly, and React Server Components shaping the future of web development.",
       readTime: "8 min read",
       category: "Web Development"
     }
@@ -142,7 +142,7 @@ const Publications = () => {
                       By {publication.authors}
                     </p>
                     
-                    <p className="text-gray-600 dark:text-gray-400 text-xs sm:text-sm leading-relaxed mb-4 line-clamp-3">
+                    <p className="text-gray-600 dark:text-gray-400 text-xs sm:text-sm leading-relaxed mb-4 line-clamp-4">
                       {publication.description}
                     </p>
                   </div>
