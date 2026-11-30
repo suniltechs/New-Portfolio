@@ -58,6 +58,7 @@ export default {
       fontFamily: {
         sans: ['Poppins', 'sans-serif'],
         nav: ['Space Grotesk', 'sans-serif'],
+        oregano: ['Oregano', 'cursive'],
       },
       backgroundColor: {
         'main': '#EAEFEF',

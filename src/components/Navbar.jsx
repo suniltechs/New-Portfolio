@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { FaArrowRight, FaBars, FaTimes } from 'react-icons/fa'
 import { motion, AnimatePresence } from 'framer-motion'
 import ThemeToggle from './ThemeToggle'
+import AnimalLogo from './AnimalLogo'
 
 const Navbar = ({ activeSection }) => {
   const [isOpen, setIsOpen] = useState(false)
@@ -142,7 +143,7 @@ const Navbar = ({ activeSection }) => {
         <div className="mx-auto flex w-full max-w-[92rem] items-center justify-between gap-5">
           <motion.a 
             href="#home" 
-            className={`group shrink-0 text-xl font-bold tracking-[-0.045em] transition-all duration-300 hover:-translate-y-0.5 sm:text-2xl ${
+            className={`group flex items-center gap-1 sm:gap-1.5 shrink-0 oregano-regular text-2xl sm:text-3xl tracking-wide transition-all duration-300 hover:-translate-y-0.5 ${
               isTransparentHeader
                 ? 'text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]'
                 : 'text-dark-bg hover:text-orange-primary dark:text-white'
@@ -154,7 +155,14 @@ const Navbar = ({ activeSection }) => {
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
           >
-            <span className="text-orange-primary">&lt;</span>Sunil<span className="inline-block origin-bottom text-orange-primary transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110"> /&gt;</span>
+            <span>Sunil</span>
+            <AnimalLogo 
+              className={`h-7 w-7 sm:h-8 sm:w-8 transition-all duration-300 group-hover:scale-110 ${
+                isTransparentHeader
+                  ? 'text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)] group-hover:text-orange-primary'
+                  : 'text-dark-bg group-hover:text-orange-primary dark:text-white dark:group-hover:text-orange-primary'
+              }`}
+            />
           </motion.a>
 
           {/* Desktop Navigation */}
