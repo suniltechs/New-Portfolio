@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react'
 import { FaArrowRight, FaBars, FaTimes } from 'react-icons/fa'
 import { motion, AnimatePresence } from 'framer-motion'
 import ThemeToggle from './ThemeToggle'
-import AnimalLogo from './AnimalLogo'
 
 const Navbar = ({ activeSection }) => {
   const [isOpen, setIsOpen] = useState(false)
@@ -58,7 +57,7 @@ const Navbar = ({ activeSection }) => {
 
   const scrollToSection = (sectionId) => {
     setIsOpen(false)
-    
+
     // Small delay to let the menu closing animation start
     setTimeout(() => {
       const element = document.getElementById(sectionId)
@@ -78,9 +77,9 @@ const Navbar = ({ activeSection }) => {
   }
 
   const menuVariants = {
-    hidden: { 
-      opacity: 0, 
-      y: -14, 
+    hidden: {
+      opacity: 0,
+      y: -14,
       scale: 0.96,
     },
     visible: {
@@ -99,7 +98,7 @@ const Navbar = ({ activeSection }) => {
       opacity: 0,
       y: -10,
       scale: 0.97,
-      transition: { 
+      transition: {
         duration: 0.18,
         ease: [0.4, 0, 0.2, 1],
         staggerChildren: 0.02,
@@ -110,8 +109,8 @@ const Navbar = ({ activeSection }) => {
 
   const itemVariants = {
     hidden: { opacity: 0, y: 10 },
-    visible: { 
-      opacity: 1, 
+    visible: {
+      opacity: 1,
       y: 0,
       transition: {
         type: 'spring',
@@ -141,9 +140,9 @@ const Navbar = ({ activeSection }) => {
         }`}
       >
         <div className="mx-auto flex w-full max-w-[92rem] items-center justify-between gap-5">
-          <motion.a 
-            href="#home" 
-            className={`group flex items-center gap-1 sm:gap-1.5 shrink-0 oregano-regular text-2xl sm:text-3xl tracking-wide transition-all duration-300 hover:-translate-y-0.5 ${
+          <motion.a
+            href="#home"
+            className={`shrink-0 oregano-regular text-2xl sm:text-3xl tracking-wide transition-all duration-300 hover:-translate-y-0.5 ${
               isTransparentHeader
                 ? 'text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]'
                 : 'text-dark-bg hover:text-orange-primary dark:text-white'
@@ -156,58 +155,18 @@ const Navbar = ({ activeSection }) => {
             animate={{ opacity: 1, x: 0 }}
           >
             <span>Sunil</span>
-            <AnimalLogo 
-              className={`h-7 w-7 sm:h-8 sm:w-8 transition-all duration-300 group-hover:scale-110 ${
-                isTransparentHeader
-                  ? 'text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)] group-hover:text-orange-primary'
-                  : 'text-dark-bg group-hover:text-orange-primary dark:text-white dark:group-hover:text-orange-primary'
-              }`}
-            />
           </motion.a>
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:block" aria-label="Primary navigation">
-            <ul className="flex items-center gap-5 xl:gap-8">
-              {navLinks.map((link, index) => (
-                <motion.li 
-                  key={link.id}
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.05 }}
-                >
-                  <a
-                    href={`#${link.id}`}
-                    onClick={(e) => {
-                      e.preventDefault()
-                      scrollToSection(link.id)
-                    }}
-                    className={`relative block py-2 text-[13px] font-medium tracking-[0.025em] transition-colors duration-300 xl:text-sm ${
-                      activeSection === link.id 
-                        ? 'text-orange-primary drop-shadow-[0_2px_8px_rgba(0,0,0,0.35)]'
-                        : isTransparentHeader
-                          ? 'text-white/90 drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)] hover:text-orange-primary'
-                          : 'text-dark-bg hover:text-orange-primary dark:text-white/80 dark:hover:text-orange-primary'
-                    }`}
-                  >
-                    {activeSection === link.id && (
-                      <motion.span 
-                        layoutId="activeDesktopNav"
-                        className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-orange-primary shadow-[0_2px_8px_rgba(255,155,81,0.45)]"
-                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                      />
-                    )}
-                    {link.label}
-                  </a>
-                </motion.li>
-              ))}
-            </ul>
+            <ul class="flex items-center gap-5 xl:gap-8"></ul>
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-3">
-            <a 
+            <a
               href="#contact"
               onClick={(e) => {
-                e.preventDefault()
+                e.preventEvent()
                 scrollToSection('contact')
               }}
               className={`group relative hidden items-center gap-2 py-2 text-[13px] font-semibold tracking-[0.035em] transition-all duration-300 hover:-translate-y-0.5 md:inline-flex xl:text-sm ${
@@ -225,10 +184,10 @@ const Navbar = ({ activeSection }) => {
             }`}>
               <ThemeToggle />
             </div>
-            
-            <button 
-              onClick={() => setIsOpen(!isOpen)} 
-              className="grid h-11 w-11 place-items-center rounded-full bg-orange-primary text-white shadow-lg shadow-orange-primary/25 transition-transform hover:scale-105 active:scale-95 overflow-hidden lg:hidden"
+
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              className="grid h-11 w-11 place-items-center rounded-full bg-orange-primary text-white shadow-lg shadow-orange-primary/25 transition-transform hover:scale-105 active:scale-95 lg:hidden"
               aria-label={isOpen ? "Close menu" : "Open menu"}
               aria-expanded={isOpen}
               aria-controls="mobile-navigation"
@@ -263,29 +222,29 @@ const Navbar = ({ activeSection }) => {
               onClick={() => setIsOpen(false)}
               className="fixed inset-0 z-[50] bg-dark-bg/45 backdrop-blur-sm dark:bg-black/55 lg:hidden"
             />
-            
+
             {/* Menu Content */}
-            <motion.nav 
+            <motion.nav
               id="mobile-navigation"
               variants={menuVariants}
               initial="hidden"
               animate="visible"
               exit="exit"
               style={{ transformOrigin: 'top center' }}
-              className="fixed left-4 right-4 top-24 z-[55] max-h-[calc(100dvh-7.5rem)] overflow-y-auto rounded-[2rem] border border-gray-300/70 bg-cream-lighter/95 p-4 shadow-2xl shadow-dark-bg/25 backdrop-blur-2xl dark:border-white/10 dark:bg-dark-card/95 lg:hidden"
+              className="fixed left-4 right-4 top-24 z-[55] max-h-[calc(100dvh-7.5rem)] overflow-y-auto rounded-[2rem] border border-gray-300/70 bg-cream-lighter/95 p-4 shadow-2xl shadow-dark-bg/20 backdrop-blur-2xl dark:border-white/10 dark:bg-dark-bg/95"
               aria-label="Mobile navigation"
             >
               <ul className="grid gap-2">
                 {navLinks.map((link) => (
-                  <motion.li 
+                  <motion.li
                     key={link.id}
                     variants={itemVariants}
                   >
                     <button
                       onClick={() => scrollToSection(link.id)}
                       className={`group flex w-full items-center justify-between rounded-2xl px-4 py-3.5 text-left text-base font-bold transition-all ${
-                        activeSection === link.id 
-                          ? 'bg-orange-primary text-white shadow-lg shadow-orange-primary/20' 
+                        activeSection === link.id
+                          ? 'bg-orange-primary text-white shadow-lg shadow-orange-primary/20'
                           : 'text-dark-bg hover:bg-white dark:text-dark-text dark:hover:bg-white/5'
                       }`}
                     >
@@ -305,7 +264,7 @@ const Navbar = ({ activeSection }) => {
               <motion.button
                 variants={itemVariants}
                 onClick={() => scrollToSection('contact')}
-                className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-gray-950 px-5 py-4 text-sm font-black text-white shadow-lg shadow-gray-950/10 transition-all hover:bg-orange-primary dark:bg-white dark:text-gray-950 dark:hover:bg-orange-primary dark:hover:text-white"
+                className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-gray-950 px-5 py-4 text-sm font-black text-white shadow-lg shadow-gray-950/10 transition-all hover:bg-gray-800 dark:bg-orange-primary dark:hover:bg-orange-dark"
               >
                 <span>Start a Conversation</span>
                 <FaArrowRight className="text-xs" />
